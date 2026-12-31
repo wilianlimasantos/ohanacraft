@@ -66,7 +66,10 @@ fn resolve(var: Option<&str>, default: &str) -> Option<String> {
     match var.map(str::trim) {
         Some("off" | "none" | "0") => None,
         Some(url) if !url.is_empty() => Some(url.trim_end_matches('/').to_owned()),
-        _ => Some(default.to_owned()),
+        _ => match default.trim() {
+            "" | "off" | "none" | "0" => None,
+            url => Some(url.trim_end_matches('/').to_owned()),
+        },
     }
 }
 

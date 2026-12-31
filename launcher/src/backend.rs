@@ -17,15 +17,15 @@ mod prepare_store;
 use prepare_store::{prepare_minecraft_dir, OwnerDownload, PrepareMinecraft};
 
 /// Authority for game, launcher and native SDK release reads.
-pub const REPO: &str = "horizon-rust/horizon";
+pub const REPO: &str = horizon_addresses::HORIZON_GITHUB_REPO;
 
 /// Where a crash is reported.
 pub fn issues_url() -> String {
     horizon_addresses::ISSUES.to_owned()
 }
 pub const README_URL: &str = horizon_addresses::LAUNCHER_README;
-/// The players' page on connecting an AI agent (https://playhorizon.dev/docs/agents).
-pub const AGENT_DOCS_URL: &str = "https://playhorizon.dev/docs/agents";
+/// The players' page on connecting an AI agent.
+pub const AGENT_DOCS_URL: &str = horizon_addresses::WEBSITE;
 /// This launcher's version: the release workflow sets `HORIZON_LAUNCHER_VERSION` from the
 /// tag it builds (no version-bump commits); other builds say Cargo.toml's.
 pub const VERSION: &str = version_or(option_env!("HORIZON_LAUNCHER_VERSION"));
@@ -4845,9 +4845,9 @@ fn launcher_asset_running_from(appimage: bool) -> Option<&'static str> {
     }
 }
 
-/// Development builds and `HORIZON_LAUNCHER_NO_SELF_UPDATE` never replace themselves.
+/// Ohanacraft disables automatic self-update so upstream or unverified releases never replace the binary.
 pub fn self_update_allowed() -> bool {
-    !cfg!(debug_assertions) && std::env::var_os("HORIZON_LAUNCHER_NO_SELF_UPDATE").is_none()
+    false
 }
 
 /// The version in `horizon-launcher --version`'s output (`horizon-launcher 0.1.5`).

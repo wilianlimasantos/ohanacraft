@@ -71,6 +71,9 @@ fn address_key(ip: &str) -> Option<(String, u16, String)> {
 /// earlier addresses move to the new one, once (`move_official`).
 pub fn add_official_server(game_dir: &Path) -> std::io::Result<()> {
     let (name, address) = OFFICIAL_SERVER;
+    if address.is_empty() {
+        return Ok(());
+    }
     let marker = game_dir.join(OFFICIAL_MARKER);
     // A marker that is there but can't be read: offered already, at an address not known.
     let offered = match std::fs::read_to_string(&marker) {
